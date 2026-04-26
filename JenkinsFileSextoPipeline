@@ -34,29 +34,5 @@ pipeline {
                 echo "======================================="
             }
         }
-        stage("Imprimir variable de entorno, definida en System"){
-            steps {
-                echo "1 ${env.INSTAGRAM}"
-                echo "2 ${INSTAGRAM}"
-                echo "3 $INSTAGRAM"
-                sh "echo 4 ${env.INSTAGRAM}"
-                sh "echo 5 ${INSTAGRAM}"
-                sh "echo 6 $INSTAGRAM"
-            }
-        }
-        stage("Cambio de valor"){
-            steps {
-                script {
-                    INSTAGRAM_DFBASTIDAS="@Diego"    
-                    echo "${INSTAGRAM_DFBASTIDAS}"
-                }
-            }
-        }
-        stage("Imprimir parametros") {
-            steps {
-                echo "${params.APELLIDO}"
-                echo "${APELLIDO}"
-            }
-        }
     }
 }
