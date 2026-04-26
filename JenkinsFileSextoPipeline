@@ -1,0 +1,62 @@
+pipeline {
+    agent any
+    parameters {
+        string(name:'APELLIDO', description: 'Ingrese su apellido')
+        text(name:'BIOGRAFIA', description: 'Ingrese su biogtafia')
+        booleanParam(name:'BOOLEANO', description: 'Parametro booleano')
+        choice(name:'CIUDADES', choices:['Murcia', 'Madrid', 'Almería', 'Bilbao'], description: 'Seleccione una ciudad')
+        password(name:'CONTRASENIA', description: 'Ingrese su contraseña')
+    }
+    environment {
+        INSTAGRAM_DFBASTIDAS="@dfbastidas"
+    }
+    stages {
+        stage("Saludo 1"){
+            steps {
+                echo "Hola desde saludo 1"
+            }
+        }
+        stage("Saludo 2"){
+            steps {
+                echo "Hola desde saludo2, paso 1"
+                echo "Hola desde saludo2, paso 2"
+            }
+        }
+        stage("Imprimir variable de entorno"){
+            steps {
+                echo "${env.INSTAGRAM_DFBASTIDAS}"
+                echo "${INSTAGRAM_DFBASTIDAS}"
+                echo "$INSTAGRAM_DFBASTIDAS"
+                echo "======================================="
+                sh "echo ${env.INSTAGRAM_DFBASTIDAS}"
+                sh "echo ${INSTAGRAM_DFBASTIDAS}"
+                sh """echo $INSTAGRAM_DFBASTIDAS"""
+                echo "======================================="
+            }
+        }
+        stage("Imprimir variable de entorno, definida en System"){
+            steps {
+                echo "1 ${env.INSTAGRAM}"
+                echo "2 ${INSTAGRAM}"
+                echo "3 $INSTAGRAM"
+                sh "echo 4 ${env.INSTAGRAM}"
+                sh "echo 5 ${INSTAGRAM}"
+                sh "echo 6 $INSTAGRAM"
+            }
+        }
+        stage("Cambio de valor"){
+            steps {
+                script {
+                    INSTAGRAM_DFBASTIDAS="@Diego"    
+                    echo "${INSTAGRAM_DFBASTIDAS}"
+                }
+            }
+        }
+        stage("Imprimir parametros") {
+            steps {
+                echo "${params.APELLIDO}"
+                echo "${APELLIDO}"
+            }
+        }
+    }
+}
